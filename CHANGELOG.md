@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 - 2026-11-27
+
+- Add CI and publish workflows
+
 ## 1.0.0 - 2026-11-27
 
 - stdio MCP server, run with `npx monitorhq-mcp`
