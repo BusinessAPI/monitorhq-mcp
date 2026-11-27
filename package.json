@@ -1,6 +1,6 @@
 {
   "name": "monitorhq-mcp",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "MCP server for MonitorHQ: Australian company, trust, sole trader and ABN monitoring for AI assistants. Check ABNs and ACNs, read ASIC, ABR, PPSR, trade mark and licence register snapshots and change history.",
   "keywords": [
     "mcp",
