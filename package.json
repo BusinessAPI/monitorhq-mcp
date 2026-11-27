@@ -1,0 +1,65 @@
+{
+  "name": "monitorhq-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for MonitorHQ: Australian company, trust, sole trader and ABN monitoring for AI assistants. Check ABNs and ACNs, read ASIC, ABR, PPSR, trade mark and licence register snapshots and change history.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "monitorhq",
+    "abn",
+    "acn",
+    "asic",
+    "abr",
+    "ppsr",
+    "monitoring",
+    "australia"
+  ],
+  "homepage": "https://monitorhq.com.au",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BusinessAPI/monitorhq-mcp.git"
+  },
+  "bugs": "https://github.com/BusinessAPI/monitorhq-mcp/issues",
+  "license": "MIT",
+  "author": "Business API <dev@businessapi.com.au>",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "monitorhq-mcp": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json && chmod +x dist/cli.js",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "npm run typecheck && vitest run",
+    "prepublishOnly": "node scripts/check-deps.mjs && npm run build && npm test",
+    "use:registry": "npm pkg set dependencies.monitorhq=^1.0.0 && npm install",
+    "use:local": "npm pkg set dependencies.monitorhq=file:../typescript && npm install"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.0",
+    "monitorhq": "^1.0.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
